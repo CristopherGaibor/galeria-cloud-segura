@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Galería Cloud Segura: plataforma web para almacenar, visualizar, publicar y administrar imágenes institucionales.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563EB'/%3E%3Ctext x='16' y='22' font-size='18' font-weight='700' text-anchor='middle' fill='white' font-family='Arial'%3EG%3C/text%3E%3C/svg%3E">
+  <title>Iniciar sesión | Galería Cloud Segura</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="pagina-login">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="login">
+
+    <aside class="login__marca">
+      <a class="logo" href="index.html" aria-label="Galería Cloud Segura">
+        <span class="logo__marca" aria-hidden="true">G</span>
+        <span class="logo__texto"><strong>Galería</strong><small>Cloud Segura</small></span>
+      </a>
+      <div class="login__mensaje">
+        <h1>Tus imágenes, protegidas en la nube.</h1>
+        <p>Registra, organiza y comparte imágenes con control de acceso por roles y trazabilidad completa.</p>
+        <ul class="beneficios">
+          <li>Almacenamiento cifrado</li>
+          <li>Permisos según el rol del usuario</li>
+          <li>Registro de actividad y auditoría</li>
+        </ul>
+      </div>
+      <p class="login__copy"> 2026 Galería Cloud Segura</p>
+    </aside>
+
+    <main class="login__panel" id="contenido">
+      <section class="acceso">
+        <a class="logo logo--oscuro logo--movil" href="index.html" aria-label="Galería Cloud Segura">
+          <span class="logo__marca" aria-hidden="true">G</span>
+          <span class="logo__texto"><strong>Galería</strong><small>Cloud Segura</small></span>
+        </a>
+        <header class="acceso__encabezado">
+          <h2>Iniciar sesión</h2>
+          <p>Ingresa tus credenciales para acceder a la galería.</p>
+        </header>
+
+        <form class="formulario" id="formLogin" action="galeria.html" method="get" novalidate>
+          <div class="campo">
+            <label for="usuario">Correo o usuario</label>
+            <input type="text" id="usuario" name="usuario" placeholder="usuario@empresa.com" autocomplete="username">
+          </div>
+          <div class="campo">
+            <label for="clave">Contraseña</label>
+            <div class="campo__con-accion">
+              <input type="password" id="clave" name="clave" placeholder="••••••••" autocomplete="current-password">
+              <button class="campo__accion" type="button">Mostrar</button>
+            </div>
+          </div>
+          <div class="formulario__opciones">
+            <label class="check"><input type="checkbox" id="recordar" name="recordar"><span><span class="solo-escritorio">Mantener sesión iniciada</span><span class="solo-movil">Recordarme</span></span></label>
+            <a href="#" id="olvidoClave">¿Olvidaste tu contraseña?</a>
+          </div>
+          <p id="loginMensaje" role="alert" aria-live="polite"></p>
+          <button class="btn btn--primario btn--completo" type="submit">Ingresar</button>
+        </form>
+
+        <p class="acceso__ayuda">¿No tienes cuenta? <a href="crear-cuenta.html">Crear cuenta</a></p>
+        <p class="acceso__ayuda">¿Problemas para ingresar? Contacta al administrador del sistema.</p>
+      </section>
+    </main>
+
+  </div>
+  <script src="js/jquery.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

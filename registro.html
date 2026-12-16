@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Galería Cloud Segura: plataforma web para almacenar, visualizar, publicar y administrar imágenes institucionales.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563EB'/%3E%3Ctext x='16' y='22' font-size='18' font-weight='700' text-anchor='middle' fill='white' font-family='Arial'%3EG%3C/text%3E%3C/svg%3E">
+  <title>Registrar imagen | Galería Cloud Segura</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script>if (!sessionStorage.getItem("token") && !localStorage.getItem("token")) { location.replace("index.html?volver=" + encodeURIComponent(location.pathname.split("/").pop() + location.search)); }</script>
+</head>
+<body class="pagina-registro">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <input type="checkbox" id="menu-movil" class="menu-movil" aria-label="Mostrar u ocultar el menú">
+
+  <div class="app">
+
+    <header class="barra-movil">
+      <label class="hamburguesa" for="menu-movil" aria-label="Abrir menú"><span></span><span></span><span></span></label>
+      <a class="logo logo--oscuro" href="galeria.html" aria-label="Galería Cloud Segura, ir a la galería">
+        <span class="logo__marca" aria-hidden="true">G</span>
+        <span class="logo__texto"><strong>Galería</strong><small>Cloud Segura</small></span>
+      </a>
+      <span class="avatar" aria-hidden="true">CG</span>
+    </header>
+
+    <aside class="sidebar">
+      <a class="logo" href="galeria.html" aria-label="Galería Cloud Segura, ir a la galería">
+        <span class="logo__marca" aria-hidden="true">G</span>
+        <span class="logo__texto"><strong>Galería</strong><small>Cloud Segura</small></span>
+      </a>
+      <nav class="nav" aria-label="Menú principal">
+        <p class="nav__titulo">MENÚ</p>
+        <ul>
+          <li><a class="nav__link" href="galeria.html"><span class="nav__icono" aria-hidden="true"></span>Galería</a></li>
+          <li><a class="nav__link nav__link--activo" href="registro.html" aria-current="page"><span class="nav__icono" aria-hidden="true"></span>Registrar imagen</a></li>
+          <li><a class="nav__link" href="usuarios.html"><span class="nav__icono" aria-hidden="true"></span>Usuarios</a></li>
+        </ul>
+      </nav>
+      <div class="sidebar__pie">
+        <div class="usuario-actual">
+          <span class="avatar" aria-hidden="true">CG</span>
+          <p><strong>Cristopher Gaibor</strong><small>Administrador</small></p>
+        </div>
+        <a class="nav__link" href="index.html"><span class="nav__icono" aria-hidden="true"></span>Cerrar sesión</a>
+      </div>
+    </aside>
+
+    <div class="principal">
+
+      <header class="topbar">
+        <nav class="breadcrumb" aria-label="Ruta de navegación"><ol><li><a href="galeria.html">Galería</a></li><li aria-current="page">Registrar imagen</li></ol></nav>
+        <div class="topbar__perfil">
+          <span class="badge badge--azul">Administrador</span>
+          <span class="avatar" aria-hidden="true">CG</span>
+        </div>
+      </header>
+
+      <main class="contenido" id="contenido">
+        <header class="encabezado-pagina">
+          <div>
+            <h1>Registrar imagen</h1>
+            <p>Sube una imagen y completa su información para guardarla de forma segura.</p>
+          </div>
+        </header>
+
+        <form class="registro" id="formImagen" novalidate>
+
+          <section class="panel registro__imagen" aria-labelledby="t-imagen">
+            <h2 id="t-imagen">Imagen</h2>
+            <div class="zona-carga">
+              <span class="zona-carga__icono" aria-hidden="true">+</span>
+              <p class="zona-carga__titulo">Arrastra tu imagen aquí</p>
+              <p class="zona-carga__texto">o selecciónala desde tu equipo</p>
+              <input class="sr-only" type="file" id="archivo" name="archivo" accept="image/png, image/jpeg, image/webp">
+              <label class="btn btn--contorno" for="archivo">Seleccionar archivo</label>
+              <p class="zona-carga__nota">JPG, PNG o WEBP · máximo 10 MB</p>
+            </div>
+            <div class="archivo" id="archivoSeleccionado" hidden>
+              <img class="archivo__miniatura" alt="Miniatura de la imagen seleccionada" width="52" height="52">
+              <p class="archivo__datos"><strong></strong><small></small></p>
+              <button class="enlace-peligro" type="button" id="quitarArchivo">Quitar</button>
+            </div>
+          </section>
+
+          <section class="panel registro__datos" aria-labelledby="t-datos">
+            <h2 id="t-datos">Datos de la imagen</h2>
+
+            <div class="campo">
+              <label for="titulo">Título o nombre *</label>
+              <input type="text" id="titulo" name="titulo" placeholder="Ej. Aula con sala de simulación">
+            </div>
+
+            <div class="campo">
+              <label for="categoria">Categoría *</label>
+              <select id="categoria" name="categoria">
+                <option value="" selected disabled>Selecciona una categoría</option>
+                <option>Documentos</option>
+                <option>Identificaciones</option>
+                <option>Eventos</option>
+                <option>Infraestructura</option>
+                <option>Otros</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="descripcion">Descripción</label>
+              <textarea id="descripcion" name="descripcion" rows="6" maxlength="300" placeholder="Describe brevemente el contenido de la imagen…"></textarea>
+              <p class="campo__contador">0 / 300 caracteres</p>
+            </div>
+
+            <p id="subidaMensaje" role="alert" aria-live="polite"></p>
+            <div class="acciones">
+              <a class="btn btn--secundario" href="galeria.html">Cancelar</a>
+              <button class="btn btn--primario" type="submit">Registrar imagen</button>
+            </div>
+          </section>
+
+        </form>
+      </main>
+    </div>
+
+
+    <nav class="tabs" aria-label="Navegación inferior">
+      <ul>
+        <li><a class="tabs__link" href="galeria.html"><span class="nav__icono" aria-hidden="true"></span>Galería</a></li>
+        <li><a class="tabs__link tabs__link--activo" href="registro.html" aria-current="page"><span class="nav__icono" aria-hidden="true"></span>Registrar</a></li>
+        <li><a class="tabs__link" href="usuarios.html"><span class="nav__icono" aria-hidden="true"></span>Usuarios</a></li>
+      </ul>
+    </nav>
+
+  </div>
+  <script src="js/jquery.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

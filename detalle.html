@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Galería Cloud Segura: plataforma web para almacenar, visualizar, publicar y administrar imágenes institucionales.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563EB'/%3E%3Ctext x='16' y='22' font-size='18' font-weight='700' text-anchor='middle' fill='white' font-family='Arial'%3EG%3C/text%3E%3C/svg%3E">
+  <title>Detalle de imagen | Galería Cloud Segura</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script>if (!sessionStorage.getItem("token") && !localStorage.getItem("token")) { location.replace("index.html?volver=" + encodeURIComponent(location.pathname.split("/").pop() + location.search)); }</script>
+</head>
+<body class="pagina-detalle">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <input type="checkbox" id="menu-movil" class="menu-movil" aria-label="Mostrar u ocultar el menú">
+
+  <div class="app">
+
+    <header class="barra-movil">
+      <label class="hamburguesa" for="menu-movil" aria-label="Abrir menú"><span></span><span></span><span></span></label>
+      <a class="logo logo--oscuro" href="galeria.html" aria-label="Galería Cloud Segura, ir a la galería">
+        <span class="logo__marca" aria-hidden="true">G</span>
+        <span class="logo__texto"><strong>Galería</strong><small>Cloud Segura</small></span>
+      </a>
+      <span class="avatar" aria-hidden="true">CG</span>
+    </header>
+
+    <aside class="sidebar">
+      <a class="logo" href="galeria.html" aria-label="Galería Cloud Segura, ir a la galería">
+        <span class="logo__marca" aria-hidden="true">G</span>
+        <span class="logo__texto"><strong>Galería</strong><small>Cloud Segura</small></span>
+      </a>
+      <nav class="nav" aria-label="Menú principal">
+        <p class="nav__titulo">MENÚ</p>
+        <ul>
+          <li><a class="nav__link nav__link--activo" href="galeria.html" aria-current="page"><span class="nav__icono" aria-hidden="true"></span>Galería</a></li>
+          <li><a class="nav__link" href="registro.html"><span class="nav__icono" aria-hidden="true"></span>Registrar imagen</a></li>
+          <li><a class="nav__link" href="usuarios.html"><span class="nav__icono" aria-hidden="true"></span>Usuarios</a></li>
+        </ul>
+      </nav>
+      <div class="sidebar__pie">
+        <div class="usuario-actual">
+          <span class="avatar" aria-hidden="true">CG</span>
+          <p><strong>Cristopher Gaibor</strong><small>Administrador</small></p>
+        </div>
+        <a class="nav__link" href="index.html"><span class="nav__icono" aria-hidden="true"></span>Cerrar sesión</a>
+      </div>
+    </aside>
+
+    <div class="principal">
+
+      <header class="topbar">
+        <nav class="breadcrumb" aria-label="Ruta de navegación"><ol><li><a href="galeria.html">Galería</a></li><li aria-current="page">Aula con sala de simulación</li></ol></nav>
+        <div class="topbar__perfil">
+          <span class="badge badge--azul">Administrador</span>
+          <span class="avatar" aria-hidden="true">CG</span>
+        </div>
+      </header>
+
+      <main class="contenido" id="contenido">
+        <header class="encabezado-pagina">
+          <div>
+            <h1 id="detTitulo">Cargando…</h1>
+            <p class="etiquetas"><span class="badge badge--azul" id="detBadge"></span></p>
+          </div>
+          <a class="btn btn--secundario" href="galeria.html">←&nbsp; Volver a la galería</a>
+        </header>
+
+        <div class="detalle">
+
+          <article class="detalle__principal">
+            <figure class="detalle__figura">
+              <img id="detImagen" alt="" width="1000" height="625">
+            </figure>
+            <section class="detalle__descripcion">
+              <h2>Descripción</h2>
+              <p id="detDescripcion"></p>
+              <p id="detalleMensaje" role="alert" aria-live="polite"></p>
+            </section>
+          </article>
+
+          <aside class="detalle__lateral">
+
+            <section class="panel" aria-labelledby="t-info">
+              <h2 id="t-info">Información de la imagen</h2>
+              <dl class="datos">
+                <div><dt>Categoría</dt><dd id="detCategoria"></dd></div>
+                <div><dt>Formato</dt><dd id="detFormato"></dd></div>
+                <div><dt>Tamaño</dt><dd id="detTamano"></dd></div>
+                <div><dt>Resolución</dt><dd id="detResolucion"></dd></div>
+                <div><dt>Registrada el</dt><dd><time id="detFecha"></time></dd></div>
+                <div><dt>Código</dt><dd id="detCodigo"></dd></div>
+                <div><dt>Ubicación en S3</dt><dd id="detClave"></dd></div>
+              </dl>
+            </section>
+
+            <section class="panel" aria-labelledby="t-resp">
+              <h2 id="t-resp">Responsable</h2>
+              <div class="responsable">
+                <span class="avatar avatar--azul avatar--lg" aria-hidden="true" id="detIniciales"></span>
+                <p><strong id="detResponsable"></strong><small>Registró la imagen</small></p>
+              </div>
+            </section>
+
+            <section class="panel" aria-labelledby="t-acc">
+              <h2 id="t-acc">Acciones disponibles</h2>
+              <p class="nota" id="vistaComo">Vista como: Administrador</p>
+              <div class="acciones-columna">
+                <a class="btn btn--primario btn--completo" id="detDescargar" href="galeria.html" target="_blank" rel="noopener">Descargar imagen</a>
+                <a class="btn btn--secundario btn--completo" href="registro.html" data-roles="editor administrador">Editar información</a>
+                <button class="btn btn--secundario btn--completo" type="button" id="detCompartir" data-roles="administrador">Compartir</button>
+                <button class="btn btn--peligro btn--completo" type="button" id="detEliminar" data-roles="administrador">Eliminar imagen</button>
+              </div>
+              <p class="nota nota--pie">Lector: solo descarga · Editor: descarga y edición · Administrador: todas las acciones.</p>
+            </section>
+
+          </aside>
+        </div>
+      </main>
+    </div>
+
+    <nav class="tabs" aria-label="Navegación inferior">
+      <ul>
+        <li><a class="tabs__link tabs__link--activo" href="galeria.html" aria-current="page"><span class="nav__icono" aria-hidden="true"></span>Galería</a></li>
+        <li><a class="tabs__link" href="registro.html"><span class="nav__icono" aria-hidden="true"></span>Registrar</a></li>
+        <li><a class="tabs__link" href="usuarios.html"><span class="nav__icono" aria-hidden="true"></span>Usuarios</a></li>
+      </ul>
+    </nav>
+
+  </div>
+  <script src="js/jquery.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
