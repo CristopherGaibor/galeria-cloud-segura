@@ -6,7 +6,7 @@
       "Effect": "Allow",
       "Principal": "*",
       "Action": "s3:GetObject",
-      "Resource": "arn:aws:s3:::galeria-cloud-segura-imagenes-cgaibor/*"
+      "Resource": "arn:aws:s3:::almacenamiento-imagenes6/*"
     }
   ]
 }
